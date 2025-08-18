@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses - Phone Repair Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0EA5E9;
+            --dark: #0B132B;
+            --text: #111827;
+            --light: #F8FAFC;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+        }
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .active-link {
+            background-color: #EFF6FF;
+            color: #3B82F6;
+            border-left: 4px solid #3B82F6;
+        }
+        .table-row:hover {
+            background-color: #F9FAFB;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Dashboard Layout -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar (same as before) -->
+        <div class="sidebar bg-white w-64 md:w-72 shadow-lg fixed h-full">
+            <!-- ... same sidebar content as before ... -->
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto ml-64 md:ml-72">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800">Manage Courses</h1>
+                <button id="add-course-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 flex items-center">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add Course
+                </button>
+            </header>
+
+            <!-- Courses Content -->
+            <main class="p-6">
+                <!-- Search and Filter -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-white p-4 rounded-lg shadow-sm">
+                    <div class="relative mb-4 md:mb-0 w-full md:w-64">
+                        <input type="text" placeholder="Search courses..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    <div class="flex space-x-2">
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Draft</option>
+                            <option>Archived</option>
+                        </select>
+                        <button class="border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-50 transition duration-300 flex items-center">
+                            <i class="fas fa-filter mr-2 text-gray-500"></i>
+                            Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Courses Table -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dates</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="courses-table-body">
+                                <!-- Courses will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-between items-center mt-6 bg-white p-4 rounded-lg shadow-sm">
+                    <div class="text-sm text-gray-700">
+                        Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">12</span> courses
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="border border-gray-300 rounded-lg px-3 py-1 hover:bg-gray-50 transition duration-300 disabled:opacity-50" disabled>
+                            Previous
+                        </button>
+                        <button class="border border-gray-300 rounded-lg px-3 py-1 bg-blue-500 text-white hover:bg-blue-600 transition duration-300">
+                            1
+                        </button>
+                        <button class="border border-gray-300 rounded-lg px-3 py-1 hover:bg-gray-50 transition duration-300">
+                            2
+                        </button>
+                        <button class="border border-gray-300 rounded-lg px-3 py-1 hover:bg-gray-50 transition duration-300">
+                            3
+                        </button>
+                        <button class="border border-gray-300 rounded-lg px-3 py-1 hover:bg-gray-50 transition duration-300">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Course Modal -->
+    <div id="course-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold text-gray-800">Add New Course</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="course-form">
+                    <input type="hidden" id="course-id">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="course-title" class="block text-sm font-medium text-gray-700 mb-1">Course Title*</label>
+                            <input type="text" id="course-title" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="course-price" class="block text-sm font-medium text-gray-700 mb-1">Price*</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-gray-500">$</span>
+                                <input type="number" id="course-price" required class="w-full border border-gray-300 rounded-lg px-8 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="course-duration" class="block text-sm font-medium text-gray-700 mb-1">Duration*</label>
+                            <select id="course-duration" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select duration</option>
+                                <option value="2 Weeks">2 Weeks</option>
+                                <option value="4 Weeks">4 Weeks</option>
+                                <option value="6 Weeks">6 Weeks</option>
+                                <option value="8 Weeks">8 Weeks</option>
+                                <option value="12 Weeks">12 Weeks</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="course-status" class="block text-sm font-medium text-gray-700 mb-1">Status*</label>
+                            <select id="course-status" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Active">Active</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Archived">Archived</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="start-date" class="block text-sm font-medium text-gray-700 mb-1">Start Date*</label>
+                            <input type="date" id="start-date" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="end-date" class="block text-sm font-medium text-gray-700 mb-1">End Date*</label>
+                            <input type="date" id="end-date" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="course-description" class="block text-sm font-medium text-gray-700 mb-1">Description*</label>
+                        <textarea id="course-description" rows="4" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancel-course" class="border border-gray-300 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-50 transition duration-300">
+                            Cancel
+                        </button>
+                        <button type="submit" id="save-course" class="bg-blue-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-600 transition duration-300">
+                            Save Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="my-courses.js"></script>
+</body>
+</html>

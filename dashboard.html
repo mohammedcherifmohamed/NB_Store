@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Phone Repair Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0EA5E9;
+            --dark: #0B132B;
+            --text: #111827;
+            --light: #F8FAFC;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+        }
+        .sidebar {
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+        .active-link {
+            background-color: #EFF6FF;
+            color: #3B82F6;
+            border-left: 4px solid #3B82F6;
+        }
+        @media (max-width: 1023px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        @media (max-width: 1276px) {
+    .sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0 !important; /* prevent extra gap */
+    }
+    #mobile-menu-button {
+        display: block !important;
+    }
+}
+
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-button" class="lg:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-md text-gray-700">
+        <i class="fas fa-bars text-xl"></i>
+    </button>
+
+    <!-- Dashboard Layout -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+<div class="sidebar bg-white w-64 md:w-72 shadow-lg h-full fixed">
+            <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-mobile-alt text-2xl text-blue-500 mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Phone Repair Academy</span>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-4">
+                <div class="flex items-center mb-6">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full object-cover mr-3">  
+                    <div>
+                        <h4 class="font-bold text-gray-800">John Doe</h4>
+                        <p class="text-sm text-gray-500">Student</p>
+                    </div>
+                </div>
+                
+                <nav class="mt-8">
+                    <a href="#" class="flex items-center py-3 px-4 active-link rounded-lg mb-2">
+                        <i class="fas fa-book-open mr-3 text-blue-500"></i>
+                        <span>My Courses</span>
+                    </a>
+                    <a href="#" class="flex items-center py-3 px-4 text-gray-600 hover:bg-gray-100 rounded-lg mb-2">
+                        <i class="fas fa-sign-out-alt mr-3"></i>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+<!-- Main Content -->
+<div class="main-content flex-1 overflow-auto lg:ml-64 xl:ml-72">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-card bg-white rounded-xl shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500">Enrolled Courses</p>
+                                <h3 class="text-2xl font-bold text-gray-800">3</h3>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-book text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card bg-white rounded-xl shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500">Total Courses</p>
+                                <h3 class="text-2xl font-bold text-gray-800">12</h3>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Management Section -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Manage Courses</h2>
+                        <button id="add-course-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Add Course
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-gray-50 p-4 rounded-lg">
+                        <div class="relative mb-4 md:mb-0 w-full md:w-64">
+                            <input type="text" placeholder="Search courses..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <div class="flex space-x-2">
+                            <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Draft</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Courses Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="courses-table-body">
+                                <!-- Table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Course Modal -->
+    <div id="course-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold text-gray-800">Add New Course</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="course-form">
+                    <input type="hidden" id="course-id">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="course-title" class="block text-sm font-medium text-gray-700 mb-1">Course Title*</label>
+                            <input type="text" id="course-title" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="course-price" class="block text-sm font-medium text-gray-700 mb-1">Price*</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-gray-500">$</span>
+                                <input type="number" id="course-price" required class="w-full border border-gray-300 rounded-lg px-8 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="course-duration" class="block text-sm font-medium text-gray-700 mb-1">Duration*</label>
+                            <input id="course-duration" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                
+                        </div>
+                        
+                        <div>
+                            <label for="course-status" class="block text-sm font-medium text-gray-700 mb-1">Status*</label>
+                            <select id="course-status" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Active">Active</option>
+                                <option value="Draft">Draft</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="start-date" class="block text-sm font-medium text-gray-700 mb-1">Start Date*</label>
+                            <input type="date" id="start-date" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="end-date" class="block text-sm font-medium text-gray-700 mb-1">End Date*</label>
+                            <input type="date" id="end-date" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="course-description" class="block text-sm font-medium text-gray-700 mb-1">Description*</label>
+                        <textarea id="course-description" rows="4" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancel-course" class="border border-gray-300 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-50 transition duration-300">
+                            Cancel
+                        </button>
+                        <button type="submit" id="save-course" class="bg-blue-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-600 transition duration-300">
+                            Save Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Mobile sidebar toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeSidebarButton = document.getElementById('close-sidebar');
+            const sidebar = document.querySelector('.sidebar');
+            
+            // Toggle sidebar on mobile
+            mobileMenuButton.addEventListener('click', function() {
+                sidebar.classList.toggle('open');
+            });
+            
+            // Close sidebar on mobile
+            closeSidebarButton.addEventListener('click', function() {
+                sidebar.classList.remove('open');
+            });
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                const isClickInsideSidebar = sidebar.contains(event.target);
+                const isClickOnMenuButton = mobileMenuButton.contains(event.target);
+                
+                if (!isClickInsideSidebar && !isClickOnMenuButton && window.innerWidth < 1024) {
+                    sidebar.classList.remove('open');
+                }
+            });
+            
+            // Sample course data and table population
+            const courses = [
+                {
+                    id: 1,
+                    title: "Basic Phone Repair",
+                    description: "Learn essential repair skills",
+                    duration: "4 Weeks",
+                    price: "$299",
+                    status: "Active"
+                },
+                {
+                    id: 2,
+                    title: "Advanced Troubleshooting",
+                    description: "Master advanced techniques",
+                    duration: "6 Weeks",
+                    price: "$499",
+                    status: "Active"
+                },
+                {
+                    id: 3,
+                    title: "Micro-Soldering",
+                    description: "Board-level repair skills",
+                    duration: "8 Weeks",
+                    price: "$799",
+                    status: "Draft"
+                }
+            ];
+            
+            const tableBody = document.getElementById('courses-table-body');
+            
+            function renderCourses() {
+                tableBody.innerHTML = '';
+                courses.forEach(course => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50';
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="font-medium text-gray-900">${course.title}</div>
+                        </td>
+                        <td class="px-6 py-4 max-w-xs">
+                            <div class="text-gray-600 truncate">${course.description}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-gray-600">${course.duration}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-gray-600">${course.price}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 py-1 text-xs rounded-full ${
+                                course.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                            }">${course.status}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button class="text-blue-500 hover:text-blue-700 mr-3">Edit</button>
+                            <button class="text-red-500 hover:text-red-700">Delete</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+            
+            renderCourses();
+            
+            // Modal functionality
+            const addCourseBtn = document.getElementById('add-course-btn');
+            const courseModal = document.getElementById('course-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const cancelbtn = document.getElementById('cancel-course');
+            
+            addCourseBtn.addEventListener('click', () => {
+                courseModal.classList.remove('hidden');
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                courseModal.classList.add('hidden');
+            });
+            cancelbtn.addEventListener('click', () => {
+                courseModal.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
